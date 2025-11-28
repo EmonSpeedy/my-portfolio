@@ -1,0 +1,41 @@
+::selection {
+    background-color: rgba(168, 85, 247, 0.3);
+    color: #e9d5ff;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B0F19;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 5px;
+    border: 2px solid #0B0F19;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+.text-glow {
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+@keyframes gradient-x {
+    0%, 100% {
+        background-size: 200% 200%;
+        background-position: left center;
+    }
+    50% {
+        background-size: 200% 200%;
+        background-position: right center;
+    }
+}
+
+.animate-gradient {
+    animation: gradient-x 3s ease infinite;
+}
