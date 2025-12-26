@@ -1,590 +1,694 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevPortfolio - Software Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome To My Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+                        display: ['Sora', 'Inter', 'ui-sans-serif']
                     },
                     colors: {
-                        bg: '#0B0F19',
-                        card: '#131620',
+                        primary: '#7C3AED',
+                        accent: '#22D3EE',
+                        slate: {
+                            850: '#0f1116'
+                        }
+                    },
+                    boxShadow: {
+                        glass: '0 25px 80px rgba(0,0,0,0.45)',
+                    },
+                    backgroundImage: {
+                        'grid': "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)"
                     }
                 }
             }
-        }
+        };
     </script>
 </head>
 
-<body class="bg-bg text-white font-sans selection-highlight overflow-x-hidden">
-    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div
-            class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen animate-pulse">
-        </div>
-        <div
-            class="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-orange-500/10 rounded-full blur-[120px] mix-blend-screen">
-        </div>
-        <div
-            class="absolute bottom-[-10%] left-[20%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] mix-blend-screen">
-        </div>
+<body class="text-gray-100 font-sans antialiased relative overflow-x-hidden">
+    <div class="pointer-events-none absolute inset-0 bg-grid bg-[size:48px_48px] opacity-10"></div>
+    <div class="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-primary blur-[140px] opacity-30">
+    </div>
+    <div class="pointer-events-none absolute right-10 top-40 h-72 w-72 rounded-full bg-accent blur-[120px] opacity-40">
     </div>
 
-    <!-- Navigation -->
-    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-white/0 py-6">
-        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
-            <div class="flex items-center gap-2 font-bold text-xl tracking-tight">
-                <a href="#about" class="flex items-center gap-2 font-bold text-xl tracking-tight cursor-pointer">
-                <div class="w-8 h-8 bg-gradient-to-tr from-orange-400 to-purple-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
-                    <i data-lucide="terminal" class="w-4 h-4"></i>
-                </div>
-                <span>Dev<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-400">Portfolio</span></span>
-                </a>
-            </div>
-            
-            
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="#about" class="hover:text-white transition-colors">About</a>
-                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-                <a href="#contact" class="px-5 py-2.5 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all border border-white/5 backdrop-blur-sm">
-                    Contact Me
-                </a>
-            </div>
+    <header id="mainHeader" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
+        <div class="max-w-6xl mx-auto px-6 pt-4 pb-2">
+            <nav id="navbar"
+                class="flex items-center justify-between rounded-full px-5 py-3 shadow-glass bg-zinc-950/20 backdrop-blur-md border border-white/10 transition-all duration-300">
 
-            <!-- Mobile Menu Button -->
-            <button id="menuButton" class="md:hidden text-white p-2">
-                <i id="menuIcon" data-lucide="menu" class="w-6 h-6"></i>
-            </button>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full bg-bg/95 backdrop-blur-md border-t border-white/10 shadow-lg p-4 space-y-2 flex-col">
-            <a href="#about" class="block py-2 px-3 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors">About</a>
-            <a href="#skills" class="block py-2 px-3 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Skills</a>
-            <a href="#projects" class="block py-2 px-3 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors">Projects</a>
-            <a href="#contact" class="block py-2 px-3 bg-gradient-to-r from-orange-500/20 to-purple-600/20 rounded-lg text-white font-medium text-center transition-all">
-                Contact Me
-            </a>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="about" class="relative pt-40 pb-20 px-6 max-w-7xl mx-auto z-10">
-        <div class="text-center max-w-4xl mx-auto">
-            <div
-                class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 text-xs font-semibold mb-6 uppercase tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse shadow-[0_0_10px_#4ade80]"></span>
-                Open to work
-            </div>
-
-            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1]">
-                Welcome to my Portfolio <br class="hidden md:block" />
-                <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-pink-500 to-purple-600 animate-gradient">
-                    Building Solutions
-                </span>
-            </h1>
-
-            <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                I'm a fresher ASP.NET developer passionate about solving programming problems.
-                I love to craft high-performance applications with modern architecture and clean code.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#projects"
-                    class="group px-8 py-4 bg-gradient-to-r from-orange-500 to-purple-600 rounded-full font-bold text-white hover:shadow-lg hover:shadow-purple-500/25 transition-all transform hover:-translate-y-1 flex items-center gap-2">
-                    View Projects
-                    <i data-lucide="chevron-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
-                </a>
-                <a href="https://github.com" target="_blank"
-                    class="px-8 py-4 bg-[#171C2C] border border-white/10 rounded-full font-bold text-white hover:bg-[#1E2538] transition-all flex items-center gap-2">
-                    <i data-lucide="github" class="w-5 h-5"></i> GitHub Profile
-                </a>
-            </div>
-        </div>
-
-
-        <div class="mt-20 relative max-w-3xl mx-auto transform hover:scale-[1.01] transition-transform duration-500">
-            <div
-                class="absolute inset-0 bg-gradient-to-r from-orange-500 to-purple-600 blur-2xl opacity-20 transform rotate-1 rounded-[2rem]">
-            </div>
-            <div class="relative bg-card border border-white/10 rounded-xl overflow-hidden shadow-2xl backdrop-blur-sm">
-                <div class="flex items-center px-4 py-3 bg-[#1A1F2E] border-b border-white/5">
-                    <div class="flex gap-2">
-                        <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
-                        <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-                        <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                <div class="group flex items-center gap-3 cursor-pointer">
+                    <div
+                        class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-slate-950 shadow-lg ring-1 ring-white/10 transition-all duration-300 group-hover:shadow-primary/20 group-hover:ring-primary/50">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-0 transition-opacity group-hover:opacity-100">
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="h-5 w-5 text-primary transition-transform duration-500 group-hover:rotate-[360deg]">
+                            <path d="m18 16 4-4-4-4" />
+                            <path d="m6 8-4 4 4 4" />
+                            <path d="m14.5 4-5 16" />
+                        </svg>
                     </div>
-                    <div class="ml-4 text-xs text-slate-500 font-mono">MyProfile.cs</div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display text-xl font-bold tracking-tight text-white">
+                            SH<span class="text-primary">emon</span>
+                        </span>
+                        <span
+                            class="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 transition-colors group-hover:text-accent">
+                            Dev.Solutions
+                        </span>
+                    </div>
                 </div>
-                <div class="p-6 overflow-x-auto">
-                    <pre class="text-sm font-mono text-slate-300 leading-relaxed"><code><span class="text-purple-400">public class</span> <span class="text-yellow-200">MyProfile</span>
-{
-    <span class="text-purple-400">public</span> <span class="text-blue-400">string</span> <span class="text-orange-300">Title</span> { <span class="text-purple-400">get; set;</span> } <span class="text-white">=</span> <span class="text-green-400">"ASP.NET Developer"</span>;
 
-    <span class="text-purple-400">public</span> <span class="text-blue-400">List&lt;string&gt;</span> <span class="text-orange-300">Skills</span> { <span class="text-purple-400">get; set;</span> } <span class="text-white">= new</span> <span class="text-blue-400">List&lt;string&gt;</span>
-    {
-        <span class="text-green-400">"ASP.NET Core"</span>, <span class="text-green-400">"C#"</span>, <span class="text-green-400">"SQL Server"</span>, <span class="text-green-400">"Azure"</span>
-    };
-
-    <span class="text-purple-400">public</span> <span class="text-blue-400">string</span> <span class="text-orange-300">Passion</span> { <span class="text-purple-400">get; set;</span> } <span class="text-white">=</span> <span class="text-green-400">"Building enterprise solutions"</span>;
-    <span class="text-purple-400">public</span> <span class="text-blue-400">string</span> <span class="text-orange-300">Status</span> { <span class="text-purple-400">get; set;</span> } <span class="text-white">=</span> <span class="text-green-400">"Ready for production 🚀"</span>;
-}</code></pre>
+                <div class="hidden md:flex items-center space-x-8 text-sm text-gray-300">
+                    <a href="#home" class="hover:text-white transition relative group">Home<span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span></a>
+                    <a href="#about" class="hover:text-white transition relative group">About<span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span></a>
+                    <a href="#skills" class="hover:text-white transition relative group">Skills<span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span></a>
+                    <a href="#projects" class="hover:text-white transition relative group">Projects<span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span></a>
+                    <a href="#contact" class="hover:text-white transition relative group">Contact<span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"></span></a>
                 </div>
+
+                <button
+                    class="hidden md:inline-flex items-center space-x-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium hover:border-white/30 transition text-white">
+                    <span>Let's Connect</span>
+                    <span class="text-lg leading-none">→</span>
+                </button>
+
+                <button id="mobileToggle"
+                    class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-white/10 bg-white/5 text-white">
+                    <span id="toggleIcon">☰</span>
+                </button>
+            </nav>
+
+            <div id="mobileMenu"
+                class="md:hidden mt-3 hidden flex-col rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-white/10 p-6 space-y-4 shadow-2xl text-gray-300">
+                <a href="#home" class="mobile-link text-lg border-b border-white/5 pb-2">Home</a>
+                <a href="#about" class="mobile-link text-lg border-b border-white/5 pb-2">About</a>
+                <a href="#skills" class="mobile-link text-lg border-b border-white/5 pb-2">Skills</a>
+                <a href="#projects" class="mobile-link text-lg border-b border-white/5 pb-2">Projects</a>
+                <a href="#contact" class="mobile-link text-lg border-b border-white/5 pb-2">Contact</a>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!--Skills Section -->
-    <section id="skills" class="py-24 px-6 relative z-10">
-        <div class="max-w-7xl mx-auto">
-            <div class="mb-16 text-center">
-                <h2 class="text-3xl md:text-5xl font-bold mb-6">Technological <span
-                        class="text-purple-400 text-glow">Arsenal</span></h2>
-                <p class="text-slate-400 max-w-2xl mx-auto">
-                    I don't just write code; I choose the right tools for the job. Here is the stack I use to build
-                    robust applications.
+    <main id="home" class="max-w-6xl mx-auto px-6 pt-32">
+        <section class="relative pt-12 pb-14 lg:pt-16">
+            <div
+                class="absolute -left-24 top-10 h-72 w-72 rounded-full bg-gradient-to-r from-primary to-indigo-500 blur-[110px] opacity-30">
+            </div>
+            <div
+                class="absolute right-0 top-28 h-72 w-72 rounded-full bg-gradient-to-r from-accent to-blue-500 blur-[120px] opacity-30">
+            </div>
+            <div class="relative text-center space-y-6">
+                <div
+                    class="inline-flex items-center space-x-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-200">
+                    <span class="text-sm">🚀 Trying to be an Expert in Clean Architecture & SOLID Principles</span>
+                </div>
+
+                <h1 class="font-display text-4xl md:text-6xl lg:text-[64px] leading-tight text-white">
+                    I engineer decoupled, <br class="hidden md:block"> scalable ASP.NET Core apps.
+                </h1>
+
+                <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+                    Full-stack developer specializing in <strong>SOLID-compliant</strong> backends and
+                    maintainable frontends. I transform complex business logic into high-performance,
+                    <strong>testable</strong> software solutions.
                 </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="#projects"
+                        class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-white text-gray-900 px-6 py-3 font-semibold shadow-lg hover:scale-[1.02] transition">
+                        Explore My Solutions
+                    </a>
+                    <a href="#contact"
+                        class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 text-white px-6 py-3 font-semibold hover:border-white/40 transition">
+                        Discuss Architecture
+                    </a>
+                </div>
+
+                <div class="text-gray-400 text-sm space-x-4">
+                    <span>Architecting from Bangladesh</span>
+                    <span>•</span>
+                    <span>Remote/On-Site Frienly</span>
+                </div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Main Card Frontend -->
+            <div
+                class="mt-12 rounded-3xl overflow-hidden border border-white/10 shadow-glass relative bg-gradient-to-br from-indigo-500/30 via-slate-900 to-purple-700/40">
                 <div
-                    class="md:col-span-2 bg-card border border-white/10 rounded-3xl p-8 relative overflow-hidden group hover:border-purple-500/50 transition-colors">
-                    <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                        <i data-lucide="code-2" class="w-32 h-32"></i>
-                    </div>
-
-                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-3">
-                        <i data-lucide="globe" class="text-blue-400 w-6 h-6"></i> ASP.NET Frontend Mastery
-                    </h3>
-
-                    <p class="text-slate-400 mb-6 max-w-md">
-                        Building responsive, accessible, and performant web interfaces using modern ASP.NET ecosystem
-                        technologies.
-                    </p>
-
-                    <div class="flex flex-wrap gap-3">
-                        <span
-                            class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-300 rounded-lg text-sm font-medium">Razor
-                            Pages</span>
-                        <span
-                            class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-300 rounded-lg text-sm font-medium">Blazor</span>
-                        <span
-                            class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-300 rounded-lg text-sm font-medium">MVC
-                            Views</span>
-                        <span
-                            class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-300 rounded-lg text-sm font-medium">Tag
-                            Helpers</span>
-                        <span
-                            class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-300 rounded-lg text-sm font-medium">SignalR</span>
-                    </div>
+                    class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.15),transparent_40%),radial-gradient(circle_at_bottom_right,rgba(34,211,238,0.25),transparent_40%)]">
                 </div>
+                <img src="./images/Banner.jpg" alt="Dashboard"
+                    class="relative w-full h-[360px] md:h-[420px] object-cover mix-blend-screen">
+            </div>
+        </section>
 
-
-                <!-- Secondary Card Backend -->
-                <div
-                    class="bg-card border border-white/10 rounded-3xl p-8 relative overflow-hidden group hover:border-orange-500/50 transition-colors">
-                    <div class="absolute -bottom-4 -right-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                        <i data-lucide="server" class="w-24 h-24"></i>
-                    </div>
-
-                    <h3 class="text-xl font-bold mb-4 flex items-center gap-3">
-                        <i data-lucide="database" class="text-orange-400 w-5 h-5"></i> Backend
-                    </h3>
-
-                    <div class="flex flex-wrap gap-2">
-                        <span
-                            class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-300 rounded-lg text-sm font-medium">ASP.NET
-                            Core</span>
-                        <span
-                            class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-300 rounded-lg text-sm font-medium">Entity
-                            Framework Core</span>
-                        <span
-                            class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-300 rounded-lg text-sm font-medium">SQL
-                            Server</span>
-                        <span
-                            class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-300 rounded-lg text-sm font-medium">REST
-                            APIs</span>
-                        <span
-                            class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-300 rounded-lg text-sm font-medium">Identity
-                            / JWT</span>
-                    </div>
+        <section id="about" class="py-20 relative overflow-hidden">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent">
+            </div>
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-12">
+                    <p class="text-sm uppercase tracking-[0.2em] text-primary font-semibold">About Me</p>
+                    <h2 class="mt-2 text-3xl md:text-5xl font-display font-bold text-white">Behind the Code</h2>
                 </div>
-
-
-                <!-- Third Card Tools -->
-                <div
-                    class="bg-card border border-white/10 rounded-3xl p-8 relative overflow-hidden group hover:border-pink-500/50 transition-colors">
-                    <h3 class="text-xl font-bold mb-4 flex items-center gap-3">
-                        <i data-lucide="box" class="text-pink-400 w-5 h-5"></i> Tools & DevOps
-                    </h3>
-
-                    <div class="flex flex-wrap gap-2">
-                        <span
-                            class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-300 rounded-lg text-sm font-medium">Visual
-                            Studio</span>
-                        <span
-                            class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-300 rounded-lg text-sm font-medium">Git</span>
-                        <span
-                            class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-300 rounded-lg text-sm font-medium">Azure
-                            DevOps</span>
-                        <span
-                            class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-300 rounded-lg text-sm font-medium">IIS</span>
-                        <span
-                            class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-300 rounded-lg text-sm font-medium">Docker</span>
-                    </div>
-                </div>
-
-
-                <!-- Fourth Card Stats -->
-                <div
-                    class="md:col-span-2 bg-gradient-to-br from-purple-900/20 to-card border border-white/10 rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 group hover:border-purple-500/50 transition-colors">
-                    <div>
-                        <h3 class="text-2xl font-bold mb-2 flex items-center gap-3">
-                            <i data-lucide="zap" class="text-yellow-400 w-6 h-6"></i> Problem Solving
-                        </h3>
-                        <p class="text-slate-400">
-                            500+ problems solved across LeetCode, CodeForces, and Other Platforms.
-                            Passionate about DSA and system design.
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    <div class="lg:w-1/2 space-y-6">
+                        <h2 class="text-3xl md:text-4xl font-display font-bold text-white">
+                            I don't just write code; <br />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">I
+                                architect systems.</span>
+                        </h2>
+                        <p class="text-gray-300 leading-relaxed">
+                            With a deep focus on <strong>ASP.NET Core</strong>, I specialize in building enterprise
+                            applications that are easy to maintain and scale. My approach is rooted in <strong>SOLID
+                                principles</strong> and <strong>Clean Architecture</strong>, ensuring that business
+                            logic remains decoupled from infrastructure.
                         </p>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="text-center p-4 bg-[#0B0F19] rounded-xl border border-white/5 shadow-lg">
-                            <div class="text-2xl font-bold text-white">300+</div>
-                            <div class="text-xs text-slate-500 uppercase tracking-wide">LeetCode</div>
+
+                        <div class="space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="text-accent font-mono text-lg">01</div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Domain Driven</h4>
+                                    <p class="text-sm text-gray-400">Enterprise logic belongs in the Domain layer,
+                                        independent of databases or UI.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="text-accent font-mono text-lg">02</div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Decoupled Infrastructure</h4>
+                                    <p class="text-sm text-gray-400">Using the Dependency Inversion Principle to keep
+                                        external services swappable.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-center p-4 bg-[#0B0F19] rounded-xl border border-white/5 shadow-lg">
-                            <div class="text-2xl font-bold text-white">3★</div>
-                            <div class="text-xs text-slate-500 uppercase tracking-wide">CodeChef</div>
+                    </div>
+
+                    <div class="lg:w-1/2 w-full">
+                        <div class="glass rounded-3xl p-8 border border-white/10 bg-white/5 relative">
+                            <div class="space-y-4">
+                                <div class="p-4 rounded-xl border border-primary/30 bg-primary/10 text-center">
+                                    <span class="text-xs uppercase tracking-widest text-primary font-bold">Web / UI
+                                        Layer</span>
+                                </div>
+                                <div class="p-4 rounded-xl border border-accent/30 bg-accent/10 text-center mx-4">
+                                    <span class="text-xs uppercase tracking-widest text-accent font-bold">Application
+                                        Layer</span>
+                                </div>
+                                <div class="p-4 rounded-xl border border-white/20 bg-white/5 text-center mx-8">
+                                    <span class="text-xs uppercase tracking-widest text-gray-300 font-bold">Domain
+                                        Layer</span>
+                                </div>
+                                <div
+                                    class="p-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-center mx-4">
+                                    <span
+                                        class="text-xs uppercase tracking-widest text-indigo-400 font-bold">Infrastructure
+                                        Layer</span>
+                                </div>
+                            </div>
+                            <p class="mt-6 text-center text-sm text-gray-500 italic">
+                                "Clean code is not written, it's engineered."
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-24 px-6 relative z-10">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
-                <div>
-                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Featured <span
-                            class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-500">Projects</span>
+        <section id="skills" class="py-20 relative">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent">
+            </div>
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <p class="text-sm uppercase tracking-[0.2em] text-primary font-semibold">Technical Stack</p>
+                    <h2 class="mt-2 text-3xl md:text-5xl font-display font-bold text-white">Expertise & Tooling</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <div
+                        class="glass rounded-3xl p-8 border border-white/10 hover:border-primary/50 transition-all group">
+                        <div
+                            class="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Core Backend</h3>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-primary"></span> ASP.NET Core / Web API</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-primary"></span> Clean Architecture</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-primary"></span> SOLID & Design Patterns</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-primary"></span> SignalR & Real-time Ops</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="glass rounded-3xl p-8 border border-white/10 hover:border-accent/50 transition-all group">
+                        <div
+                            class="h-12 w-12 rounded-2xl bg-accent/10 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.58 4 8 4s8-1.79 8-4M4 7c0-2.21 3.58-4 8-4s8 1.79 8 4m0 5c0 2.21-3.58 4-8 4s-8-1.79-8-4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Database & AI</h3>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                                SQL Server / Oracle / MySQL</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                                Vector DB & Semantic Search</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                                Entity Framework Core</li>
+                            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                                Dapper / Performance Tuning</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="glass rounded-3xl p-8 border border-white/10 hover:border-indigo-500/50 transition-all group">
+                        <div
+                            class="h-12 w-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Problem Solving</h3>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> 3-Star Coder (CodeChef)</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> DSA in C / C++</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> Codeforces (1108 Rating)</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> Complex Logic Optimization
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="mt-12 flex flex-wrap justify-center gap-3">
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">Azure</span>
+                    <span class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">Git /
+                        GitHub</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">Tailwind
+                        CSS</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">Bootstrap</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">React</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400">Python
+                        / Django</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 relative py-20 relative">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent">
+            </div>
+
+            <div class="max-w-6xl mx-auto px-6">
+
+                <div class="text-center max-w-3xl mx-auto mb-20">
+                    <p class="text-sm uppercase tracking-[0.3em] text-primary font-bold">Portfolio</p>
+                    <h2 class="mt-4 text-4xl md:text-5xl font-display font-bold text-white tracking-tight">
+                        Featured Solutions
                     </h2>
-                    <p class="text-slate-400 text-lg">Real-world applications built from scratch.</p>
-                </div>
-                <a href="https://github.com/EmonSpeedy?tab=repositories" target="_blank"
-                    class="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-2 transition-colors">
-                    View all on GitHub <i data-lucide="external-link" class="w-4 h-4"></i>
-                </a>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div
-                    class="group bg-card border border-white/10 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-purple-900/20 transition-all duration-300 hover:-translate-y-2">
-                    <div class="h-48 bg-slate-800 relative overflow-hidden">
-                        <img src="images/dev1.jpg" alt="Project Preview" class="w-full h-full object-cover">
-
-                        <div class="absolute inset-0 bg-gradient-to-br 
-                    from-purple-600/20 to-blue-600/20 
-                    opacity-0 group-hover:opacity-100 transition-opacity">
-                        </div>
-                    </div>
-
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <h3
-                                    class="text-xl font-bold text-white mb-1 group-hover:text-purple-400 transition-colors">
-                                    E-Commerce API</h3>
-                                <p class="text-xs font-mono text-slate-500">Backend Architecture</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <a href="#"
-                                    class="p-2 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors">
-                                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                                </a>
-                                <a href="#"
-                                    class="p-2 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors">
-                                    <i data-lucide="github" class="w-4 h-4"></i>
-                                </a>
-                            </div>
-                        </div>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                            A scalable RESTful API built with Node.js and MongoDB. Features JWT authentication, payment
-                            gateway integration, and role-based access control.
-                        </p>
-                        <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">Node.js</span>
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">Express</span>
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">MongoDB</span>
-                        </div>
-                    </div>
+                    <p class="mt-6 text-gray-400 text-lg">
+                        Engineering scalable backend systems with <strong>Clean Architecture</strong> and
+                        <strong>SOLID</strong> principles.
+                    </p>
                 </div>
 
-                <!-- Project 2 -->
-                <div
-                    class="group bg-card border border-white/10 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-orange-900/20 transition-all duration-300 hover:-translate-y-2">
-                    <div class="h-48 bg-slate-800 relative overflow-hidden">
-                        <img src="images/dev2.jpg" alt="Project Preview" class="w-full h-full object-cover">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
 
-                        <div class="absolute inset-0 bg-gradient-to-br 
-                        from-purple-600/20 to-blue-600/20 
-                        opacity-0 group-hover:opacity-100 transition-opacity">
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <h3
-                                    class="text-xl font-bold text-white mb-1 group-hover:text-orange-400 transition-colors">
-                                    Task Master</h3>
-                                <p class="text-xs font-mono text-slate-500">Full Stack Application</p>
-                            </div>
-                            <div class="flex gap-2">
-                                <a href="#"
-                                    class="p-2 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors">
-                                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                                </a>
-                                <a href="#"
-                                    class="p-2 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors">
-                                    <i data-lucide="github" class="w-4 h-4"></i>
-                                </a>
+                    <div
+                        class="glass rounded-[2rem] overflow-hidden border border-white/10 group hover:border-primary/40 transition-all duration-500">
+                        <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+                            <img src="./images/dev1.jpg" alt="AIChatApp"
+                                class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6 flex gap-2">
+                                <span
+                                    class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-primary text-[10px] font-bold uppercase border border-primary/30">SignalR</span>
+                                <span
+                                    class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-accent text-[10px] font-bold uppercase border border-accent/30">OpenAI</span>
                             </div>
                         </div>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                            Real-time project management dashboard using React and Firebase. Includes drag-and-drop
-                            kanban boards and team collaboration features.
-                        </p>
-                        <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">React</span>
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">Firebase</span>
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">Tailwind</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div
-                    class="group bg-card border border-white/10 rounded-2xl overflow-hidden hover:shadow-2xl hover:shadow-green-900/20 transition-all duration-300 hover:-translate-y-2">
-                    <div class="h-48 bg-slate-800 relative overflow-hidden">
-                        <img src="images/dev3.jpg" alt="Project Preview" class="w-full h-full object-cover">
-
-                        <div class="absolute inset-0 bg-gradient-to-br 
-                        from-purple-600/20 to-blue-600/20 
-                        opacity-0 group-hover:opacity-100 transition-opacity">
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <div>
-                                <h3
-                                    class="text-xl font-bold text-white mb-1 group-hover:text-green-400 transition-colors">
-                                    AlgoVisualizer</h3>
-                                <p class="text-xs font-mono text-slate-500">Educational Tool</p>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-primary transition-colors">
+                                AIChatApp</h3>
+                            <p class="mt-3 text-gray-400 text-sm leading-relaxed">High-performance AI platform using
+                                <strong>Vector Search</strong> and real-time messaging via SignalR hubs in the
+                                Infrastructure layer.
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">Semantic
+                                    Search</span>
+                                <span class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">Clean
+                                    Architecture</span>
                             </div>
-                            <div class="flex gap-2">
+                            <div class="mt-8 flex items-center justify-between">
                                 <a href="#"
-                                    class="p-2 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors">
-                                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                                </a>
-                                <a href="#"
-                                    class="p-2 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors">
-                                    <i data-lucide="github" class="w-4 h-4"></i>
-                                </a>
+                                    class="text-white text-sm font-bold flex items-center gap-2 hover:text-primary">View
+                                    Project <span>→</span></a>
+                                <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github"></i></a>
                             </div>
                         </div>
-                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
-                            Interactive visualization of sorting and pathfinding algorithms. Built to help students
-                            understand complex data structures.
-                        </p>
-                        <div class="flex flex-wrap gap-2 text-xs font-medium text-slate-300">
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">C#</span>
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">Razor Views</span>
-                            <span class="px-2 py-1 bg-white/5 rounded border border-white/10">MVC</span>
+                    </div>
+
+                    <div
+                        class="glass rounded-[2rem] overflow-hidden border border-white/10 group hover:border-accent/40 transition-all duration-500">
+                        <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+                            <img src="./images/dev2.jpg" alt="Inventory"
+                                class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6">
+                                <span
+                                    class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white text-[10px] font-bold uppercase border border-white/20">SQL
+                                    Server</span>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-accent transition-colors">
+                                Enterprise Inventory</h3>
+                            <p class="mt-3 text-gray-400 text-sm leading-relaxed">Management system prioritizing
+                                <strong>DRY principles</strong> and heavy business logic isolation within the
+                                Application layer.
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">Unit of
+                                    Work</span>
+                                <span
+                                    class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">Repository
+                                    Pattern</span>
+                            </div>
+                            <div class="mt-8 flex items-center justify-between">
+                                <a href="#"
+                                    class="text-white text-sm font-bold flex items-center gap-2 hover:text-accent">View
+                                    Project <span>→</span></a>
+                                <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github"></i></a>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Contact Form Section -->
-    <section id="contact" class="py-24 px-6 relative overflow-hidden">
-        <!-- Background Glow -->
-        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/20 to-transparent pointer-events-none"></div>
-
-        <div class="max-w-6xl mx-auto relative z-10 grid md:grid-cols-2 gap-12 items-center">
-
-            <!-- Left Side Section -->
-            <div>
-                <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's Build <br><span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-500">Something
-                        Amazing</span></h2>
-                <p class="text-slate-400 text-lg mb-8 max-w-md">
-                    I am currently open to full-time opportunities. Whether you have a question or just want to say hi,
-                    I'll try my best to get back to you!
-                </p>
-
-                <div class="space-y-4">
-                    <div class="flex items-center gap-4 text-slate-300">
-                        <div
-                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
-                            <i data-lucide="mail" class="w-5 h-5 text-purple-400"></i>
+                    <div
+                        class="glass rounded-[2rem] overflow-hidden border border-white/10 group hover:border-blue-400/40 transition-all duration-500">
+                        <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+                            <img src="./images/dev3.jpg" alt="DearPublications"
+                                class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6">
+                                <span
+                                    class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-blue-400 text-[10px] font-bold uppercase border border-blue-400/30">Bootstrap</span>
+                            </div>
                         </div>
-                        <span>sahadathossainCSE@gmail.com</span>
-                    </div>
-                    <div class="flex items-center gap-4 text-slate-300">
-                        <div
-                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-white/10">
-                            <i data-lucide="map-pin" class="w-5 h-5 text-orange-400"></i>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">
+                                DearPublications</h3>
+                            <p class="mt-3 text-gray-400 text-sm leading-relaxed">A publication platform built using
+                                <strong>SOLID</strong> and Clean Architecture, featuring swappable persistence layers.
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">Domain
+                                    Events</span>
+                                <span class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">ASP.NET
+                                    MVC</span>
+                            </div>
+                            <div class="mt-8 flex items-center justify-between">
+                                <a href="#"
+                                    class="text-white text-sm font-bold flex items-center gap-2 hover:text-blue-400">View
+                                    Project <span>→</span></a>
+                                <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github"></i></a>
+                            </div>
                         </div>
-                        <span>Remote / On-site</span>
                     </div>
-                </div>
 
-                <div class="flex gap-4 mt-8">
-                    <a href="https://www.linkedin.com/in/sahadat-hossain-0058a9291?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank"
-                        class="p-3 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors border border-white/10">
-                        <i data-lucide="linkedin" class="w-5 h-5"></i>
-                    </a>
-                    <a href="https://github.com/EmonSpeedy" target="_blank"
-                        class="p-3 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors border border-white/10">
-                        <i data-lucide="github" class="w-5 h-5"></i>
-                    </a>
-                    <a href="https://www.facebook.com/sahadat.emon.195387" target="_blank"
-                        class="p-3 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors border border-white/10">
-                        <i data-lucide="facebook" class="w-5 h-5"></i>
-                    </a>
+                    <div
+                        class="glass rounded-[2rem] overflow-hidden border border-white/10 group hover:border-emerald-400/40 transition-all duration-500">
+                        <div class="aspect-video w-full overflow-hidden bg-slate-900 relative">
+                            <img src="./images/dev2.jpg" alt="API Gateway"
+                                class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute top-6 left-6">
+                                <span
+                                    class="px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md text-emerald-400 text-[10px] font-bold uppercase border border-emerald-400/30">REST
+                                    API</span>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+                                Performance API Gateway</h3>
+                            <p class="mt-3 text-gray-400 text-sm leading-relaxed">Optimized API endpoints with
+                                <strong>Response Caching</strong> and thin controllers to ensure sub-100ms latency.
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span
+                                    class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">AutoMapper</span>
+                                <span class="text-[10px] text-gray-500 border border-white/5 px-2 py-1 rounded">DTO
+                                    Pattern</span>
+                            </div>
+                            <div class="mt-8 flex items-center justify-between">
+                                <a href="#"
+                                    class="text-white text-sm font-bold flex items-center gap-2 hover:text-emerald-400">View
+                                    Project <span>→</span></a>
+                                <a href="#" class="text-gray-500 hover:text-white"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
+        </section>
 
-            <!-- Right Side Section -->
+        <section id="stats" class="py-16 relative overflow-hidden">
             <div
-                class="bg-card border border-white/10 p-8 rounded-3xl shadow-2xl backdrop-blur-sm relative overflow-hidden">
-
-                <div
-                    class="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none">
-                </div>
-
-                <form id="contactForm" method="POST" action="https://formspree.io/f/meornpjw" class="space-y-4 relative z-10">
-                    
-
-                    <div class="space-y-2">
-                        <label for="name" class="text-sm font-medium text-slate-300 ml-1">Name</label>
-                        <input type="text" id="name" name="name" required placeholder="Your Name" 
-                            class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all">
-                    </div>
-                    
-  
-                    <div class="space-y-2">
-                        <label for="email" class="text-sm font-medium text-slate-300 ml-1">Email</label>
-                        <input type="email" id="email" name="email" required placeholder="Your Email" 
-                            class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all">
-                    </div>
-                    
-                    <div class="space-y-2">
-                        <label for="subject" class="text-sm font-medium text-slate-300 ml-1">Subject</label>
-                        <input type="text" id="subject" name="subject" required placeholder="Project Inquiry" 
-                            class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all">
-                    </div>
-
-                    <div class="space-y-2">
-                        <label for="message" class="text-sm font-medium text-slate-300 ml-1">Message</label>
-                        <textarea id="message" name="message" required rows="4" placeholder="Tell me about your project..." 
-                            class="w-full bg-[#0B0F19] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all resize-none"></textarea>
-                    </div>
-
-                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-orange-500 to-purple-600 rounded-xl font-bold text-white hover:shadow-lg hover:shadow-purple-500/25 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
-                        <span>Send Message</span>
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                    </button>
-                    
-                </form>
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent">
             </div>
-        </div>
-    </section>
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center glass rounded-2xl p-6 border border-white/10">
+                        <div
+                            class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-indigo-500 mb-2">
+                            3+</div>
+                        <p class="text-sm text-gray-400">Years Experience</p>
+                    </div>
+                    <div class="text-center glass rounded-2xl p-6 border border-white/10">
+                        <div
+                            class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500 mb-2">
+                            50+</div>
+                        <p class="text-sm text-gray-400">Projects Delivered</p>
+                    </div>
+                    <div class="text-center glass rounded-2xl p-6 border border-white/10">
+                        <div
+                            class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-pink-500 mb-2">
+                            1108</div>
+                        <p class="text-sm text-gray-400">Codeforces Rating</p>
+                    </div>
+                    <div class="text-center glass rounded-2xl p-6 border border-white/10">
+                        <div
+                            class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-accent to-cyan-500 mb-2">
+                            3★</div>
+                        <p class="text-sm text-gray-400">CodeChef Rating</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- Footer -->
-    <footer class="py-16 border-t border-white/5 relative z-10 bg-bg">
+        <section id="contact" class="py-24 relative overflow-hidden">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent">
+            </div>
 
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/5 pb-12">
-                
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="glass rounded-[3rem] p-12 md:p-20 border border-white/10 relative overflow-hidden">
 
-                <div class="md:col-span-2 space-y-4">
-                    <div class="flex items-center gap-2 font-bold text-2xl tracking-tight mb-2">
-                        <div class="w-8 h-8 bg-gradient-to-tr from-orange-400 to-purple-600 rounded-lg flex items-center justify-center text-white shadow-lg shadow-purple-500/20">
-                            <i data-lucide="terminal" class="w-4 h-4"></i>
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-accent/10 rounded-full blur-[100px]"></div>
+
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <p class="text-sm uppercase tracking-[0.3em] text-primary font-bold mb-4">Get In Touch</p>
+                        <h2 class="text-4xl md:text-6xl font-display font-bold text-white mb-8 tracking-tight">
+                            Let's Build Something <br /> <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Scalable
+                                Together.</span>
+                        </h2>
+
+                        <p class="max-w-xl text-gray-400 text-lg mb-12">
+                            I am currently open to collaborating on <strong>ASP.NET Core</strong> projects, backend
+                            architectural consulting, or complex system integrations.
+                        </p>
+
+
+                        <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-4xl">
+                            <a href="mailto:sahadathossaincse@gmail.com"
+                                class="group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all duration-300">
+                                <div class="text-primary mb-3 flex justify-center">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <h4 class="text-white font-bold mb-1 text-sm">Email</h4>
+                                <p class="text-xs text-gray-500 group-hover:text-gray-300 transition-colors">
+                                    Reach Via Email</p>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/sahadat-hossain-0058a9291/" target="_blank"
+                                class="group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-blue-400/50 hover:bg-white/10 transition-all duration-300">
+                                <div class="text-blue-400 mb-3 flex justify-center">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                    </svg>
+                                </div>
+                                <h4 class="text-white font-bold mb-1 text-sm">LinkedIn</h4>
+                                <p class="text-xs text-gray-500 group-hover:text-gray-300 transition-colors">
+                                    Connect Professionally</p>
+                            </a>
+
+                            <a href="https://github.com/dev-shemon" target="_blank"
+                                class="group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/40 hover:bg-white/10 transition-all duration-300">
+                                <div class="text-white mb-3 flex justify-center">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                                    </svg>
+                                </div>
+                                <h4 class="text-white font-bold mb-1 text-sm">GitHub</h4>
+                                <p class="text-xs text-gray-500 group-hover:text-gray-300 transition-colors">
+                                    View My Code</p>
+                            </a>
                         </div>
-                        <span>Dev<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-400">Portfolio</span></span>
                     </div>
-                    <p class="text-slate-400 max-w-sm text-sm">
-                        Crafting scalable and high-performance web applications with a focus on clean architecture and robust systems.
-                    </p>
-                    <div class="flex gap-4 pt-2">
-                        <a href="https://www.linkedin.com/in/sahadat-hossain-0058a9291?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="p-3 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors border border-white/10">
-                            <i data-lucide="linkedin" class="w-5 h-5"></i>
-                        </a>
-                        <a href="https://github.com/EmonSpeedy" target="_blank" class="p-3 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors border border-white/10">
-                            <i data-lucide="github" class="w-5 h-5"></i>
-                        </a>
-                        <a href="https://www.facebook.com/sahadat.emon.195387" target="_blank" class="p-3 bg-white/5 rounded-full hover:bg-white/10 text-white transition-colors border border-white/10">
-                            <i data-lucide="facebook" class="w-5 h-5"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#about" class="text-slate-400 hover:text-purple-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-purple-600"></i> About Me</a></li>
-                        <li><a href="#skills" class="text-slate-400 hover:text-purple-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-purple-600"></i> Tech Stack</a></li>
-                        <li><a href="#projects" class="text-slate-400 hover:text-purple-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4 text-purple-600"></i> My Work</a></li>
-                    </ul>
-                </div>
-
-                <div class="space-y-4">
-                    <h4 class="text-lg font-semibold text-white mb-4">Get In Touch</h4>
-                    <p class="text-slate-400 text-sm">
-                        Ready to start a project or hire a dedicated developer?
-                    </p>
-                    <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-purple-600 rounded-full font-bold text-white hover:opacity-90 transition-opacity text-sm">
-                        <i data-lucide="mail" class="w-4 h-4"></i> Contact Now
-                    </a>
                 </div>
             </div>
+        </section>
 
+    </main>
 
-            <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-xs">
-                <p class="order-2 md:order-1">
-                    &copy; 2025 Md. Sahadat Hossain Emon. All rights reserved. Designed and built with ❤️.
-                </p>
-                <a href="#about" class="order-1 md:order-2 flex items-center gap-1 text-purple-400 hover:text-purple-300 transition-colors font-medium">
-                    <i data-lucide="arrow-up" class="w-4 h-4"></i> Back to Top
-                </a>
+    <footer class="border-t border-white/10 mt-24">
+        <div class="max-w-6xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between gap-8 mb-8">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div
+                            class="h-10 w-10 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center border border-primary/30">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                class="h-5 w-5 text-primary">
+                                <path d="m18 16 4-4-4-4" />
+                                <path d="m6 8-4 4 4 4" />
+                                <path d="m14.5 4-5 16" />
+                            </svg>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-display text-xl font-bold tracking-tight text-white">
+                                SH<span class="text-primary">emon</span>
+                            </span>
+                            <span class="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+                                Dev.Solutions
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 max-w-sm text-sm leading-relaxed">
+                        Building scalable ASP.NET Core applications with Clean Architecture & SOLID principles.
+                        Transforming complex business logic into maintainable, testable software.
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <a href="https://github.com/dev-shemon" target="_blank"
+                            class="text-gray-500 hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sahadat-hossain-0058a9291/" target="_blank"
+                            class="text-gray-500 hover:text-blue-400 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:sahadathossaincse@gmail.com"
+                            class="text-gray-500 hover:text-primary transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-8 text-sm">
+                    <div class="space-y-3">
+                        <h4 class="text-white font-semibold text-base">Navigation</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                            <li><a href="#about" class="hover:text-white transition">About</a></li>
+                            <li><a href="#skills" class="hover:text-white transition">Skills</a></li>
+                            <li><a href="#projects" class="hover:text-white transition">Projects</a></li>
+                            <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <h4 class="text-white font-semibold text-base">Expertise</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li>ASP.NET Core</li>
+                            <li>Clean Architecture</li>
+                            <li>SOLID Principles</li>
+                            <li>Database Design</li>
+                            <li>API Development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="pt-8 border-t border-white/5 text-gray-500 text-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span>© 2025 Shemon. Crafted with Clean Code & SOLID Principles.</span>
+                <div class="flex items-center gap-2 text-xs text-gray-600">
+                    <span>Built in Bangladesh</span>
+                    <span>•</span>
+                    <span>Available for Remote Work</span>
+                </div>
             </div>
         </div>
     </footer>
 
-
-    <script src="script.js"></script>
+    <script src="./script.js"></script>
 </body>
 
 </html>
